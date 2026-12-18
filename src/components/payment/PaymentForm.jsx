@@ -1,9 +1,7 @@
 import {
   AlertCircle,
   ArrowRight,
-  CheckCircle2,
   CreditCard,
-  FlaskConical,
   IndianRupee,
   Loader2,
   Lock,
@@ -11,11 +9,10 @@ import {
   RotateCcw,
   User,
 } from 'lucide-react';
-import { formatINR } from '../../utils/validation';
 
 /**
  * Single centered Payment Form card containing all customer fields,
- * Razorpay payment method indicator, DEMO MODE badge, and action controls.
+ * Razorpay payment method indicator, and action controls.
  */
 export default function PaymentForm({
   values,
@@ -23,7 +20,6 @@ export default function PaymentForm({
   touched,
   isFormValid,
   isProcessing,
-  demoResult,
   onChange,
   onBlur,
   onSubmit,
@@ -279,40 +275,12 @@ export default function PaymentForm({
             />
             <div>
               <p className="font-semibold text-[#101828]">
-                Processing payment in Demo Mode...
+                Processing payment...
               </p>
               <p className="text-[#64748B]">
-                Simulating checkout locally. No real money is transferred.
+                Please wait while we process your request.
               </p>
             </div>
-          </div>
-        )}
-
-        {/* Inline Demo Result Notice */}
-        {!isProcessing && demoResult && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="rounded-xl border border-[#60A5FA]/50 bg-[#F8FAFC] p-3.5 text-xs"
-          >
-            <div className="flex items-center justify-between gap-2 font-semibold text-[#101828]">
-              <span className="inline-flex items-center gap-1.5">
-                <CheckCircle2
-                  className="h-4 w-4 text-[#2563EB]"
-                  aria-hidden="true"
-                />
-                Demo Simulation Complete
-              </span>
-              <span className="tabular-nums text-[#2563EB]">
-                {formatINR(demoResult.amount)}
-              </span>
-            </div>
-            <p className="mt-1 leading-relaxed text-[#64748B]">
-              {demoResult.disclaimer}
-            </p>
-            <p className="mt-1.5 text-[11px] font-medium text-[#101828]">
-              Ref: {demoResult.demoReferenceId} • {demoResult.processedAt}
-            </p>
           </div>
         )}
 

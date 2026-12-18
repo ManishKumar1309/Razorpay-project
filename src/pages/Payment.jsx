@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import PaymentForm from '../components/payment/PaymentForm';
-import { initiateDemoPayment } from '../services/paymentService';
+import {
+  createDemoTransactionId,
+  formatPaymentDateTime,
+  initiateDemoPayment,
+} from '../services/paymentService';
+import { saveTransaction } from '../services/transactionService';
 import { validateField, validatePaymentForm } from '../utils/validation';
 
 const INITIAL_VALUES = {
@@ -18,14 +24,14 @@ const INITIAL_TOUCHED = {
 };
 
 /**
- * Single-card Razorpay Payment Form page (Demo Mode).
+ * Single-card Razorpay Payment Form page.
  */
 export default function Payment() {
+  const navigate = useNavigate();
   const [values, setValues] = useState(INITIAL_VALUES);
   const [errors, setErrors] = useState({});
   const [touched, setTouched] = useState(INITIAL_TOUCHED);
   const [isProcessing, setIsProcessing] = useState(false);
-  const [demoResult, setDemoResult] = useState(null);
   const isSubmittingRef = useRef(false);
   const isMountedRef = useRef(true);
 
@@ -43,10 +49,6 @@ export default function Payment() {
       ...prev,
       [fieldName]: nextValue,
     }));
-
-    if (demoResult) {
-      setDemoResult(null);
-    }
 
     if (touched[fieldName]) {
       setErrors((prev) => ({
@@ -73,7 +75,6 @@ export default function Payment() {
     setValues(INITIAL_VALUES);
     setErrors({});
     setTouched(INITIAL_TOUCHED);
-    setDemoResult(null);
   };
 
   const handleSubmit = async (event) => {
@@ -96,17 +97,31 @@ export default function Payment() {
     }
 
     isSubmittingRef.current = true;
-    setDemoResult(null);
     setIsProcessing(true);
 
     try {
       const result = await initiateDemoPayment(values);
+      saveTransaction({
+        ...result,
+        status: 'Success',
+      });
       if (isMountedRef.current) {
-        setDemoResult(result);
+        navigate('/payment-success', { state: result });
       }
     } catch {
+      const failedRecord = {
+        transactionId: createDemoTransactionId(),
+        dateTime: formatPaymentDateTime(new Date()),
+        customerName: values.fullName.trim(),
+        email: values.email.trim(),
+        amount: Number(Number(values.amount).toFixed(2)),
+        status: 'Failed',
+      };
+      saveTransaction(failedRecord);
       if (isMountedRef.current) {
-        setDemoResult(null);
+        navigate('/payment-failed', {
+          state: failedRecord,
+        });
       }
     } finally {
       isSubmittingRef.current = false;
@@ -125,7 +140,6 @@ export default function Payment() {
           touched={touched}
           isFormValid={isFormValid}
           isProcessing={isProcessing}
-          demoResult={demoResult}
           onChange={handleFieldChange}
           onBlur={handleFieldBlur}
           onSubmit={handleSubmit}

@@ -1,44 +1,63 @@
-const DEMO_PROCESSING_DELAY_MS = 1600;
+const PAYMENT_PROCESSING_DELAY_MS = 1600;
 
 /**
- * Simulates a Razorpay payment initiation in frontend DEMO MODE.
+ * Generates a unique demo transaction identifier for frontend previews.
+ * @returns {string}
+ */
+export function createDemoTransactionId() {
+  const timeToken = Date.now().toString(36).slice(-4).toUpperCase();
+  const randomToken = Math.random().toString(36).slice(2, 8).toUpperCase();
+  return `DEMO-TXN-${timeToken}${randomToken}`;
+}
+
+/**
+ * Formats a Date into a readable Indian locale date and time string.
+ * @param {Date} [date]
+ * @returns {string}
+ */
+export function formatPaymentDateTime(date = new Date()) {
+  return new Intl.DateTimeFormat('en-IN', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: true,
+  }).format(date);
+}
+
+/**
+ * Handles simulated frontend payment initiation while backend integration is pending.
  * Does NOT call any backend API, load Razorpay Checkout, or transfer real money.
  *
  * @param {{ fullName: string, email: string, phone: string, amount: string }} paymentDetails
  * @returns {Promise<{
- *   status: 'demo_processed',
- *   demoReferenceId: string,
+ *   status: 'processed',
+ *   transactionId: string,
+ *   dateTime: string,
  *   customerName: string,
  *   email: string,
  *   phone: string,
  *   amount: number,
  *   currency: 'INR',
- *   paymentMethod: 'Razorpay',
- *   processedAt: string,
- *   disclaimer: string
+ *   paymentMethod: 'Razorpay'
  * }>}
  */
 export function initiateDemoPayment(paymentDetails) {
   return new Promise((resolve) => {
     setTimeout(() => {
-      const randomToken = Math.random().toString(36).slice(2, 8).toUpperCase();
       resolve({
-        status: 'demo_processed',
-        demoReferenceId: `DEMO-RZP-${randomToken}`,
+        status: 'processed',
+        transactionId: createDemoTransactionId(),
+        dateTime: formatPaymentDateTime(new Date()),
         customerName: paymentDetails.fullName.trim(),
         email: paymentDetails.email.trim(),
         phone: `+91 ${paymentDetails.phone.trim()}`,
         amount: Number(Number(paymentDetails.amount).toFixed(2)),
         currency: 'INR',
         paymentMethod: 'Razorpay',
-        processedAt: new Date().toLocaleTimeString('en-IN', {
-          hour: '2-digit',
-          minute: '2-digit',
-          second: '2-digit',
-        }),
-        disclaimer:
-          'Demo mode simulation complete. No real payment gateway was invoked and no money was transferred.',
       });
-    }, DEMO_PROCESSING_DELAY_MS);
+    }, PAYMENT_PROCESSING_DELAY_MS);
   });
 }
