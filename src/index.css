@@ -1,10 +1,44 @@
 @import "tailwindcss";
 
+@theme {
+  --color-teal-deep: #123B42;
+  --color-teal-primary: #159E9A;
+  --color-teal-light: #80D8CF;
+  --color-surface-bg: #E8F5F2;
+  --color-surface-card: #F2FAF9;
+  --color-surface-alt: #E1F1ED;
+  --color-text-primary: #123B42;
+  --color-text-secondary: #64748B;
+  --color-text-on-teal: #FFFFFF;
+  --color-border-subtle: #CFE3DE;
+  --color-status-success: #16A34A;
+  --color-status-success-bg: #F0FDF4;
+  --color-status-success-border: #BBF7D0;
+  --color-status-error: #DC2626;
+  --color-status-error-bg: #FEF2F2;
+  --color-status-error-border: #FECACA;
+}
+
 @layer base {
+  :root {
+    --teal-deep: #123B42;
+    --teal-primary: #159E9A;
+    --teal-light: #80D8CF;
+    --surface-bg: #E8F5F2;
+    --surface-card: #F2FAF9;
+    --surface-alt: #E1F1ED;
+    --text-primary: #123B42;
+    --text-secondary: #64748B;
+    --text-on-teal: #FFFFFF;
+    --border-subtle: #CFE3DE;
+    --status-success: #16A34A;
+    --status-error: #DC2626;
+  }
+
   body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
       sans-serif;
-    background-color: #F8FAFC;
-    color: #101828;
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
   }
 }

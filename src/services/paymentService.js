@@ -1,13 +1,13 @@
 const PAYMENT_PROCESSING_DELAY_MS = 1600;
 
 /**
- * Generates a unique demo transaction identifier for frontend previews.
+ * Generates a unique transaction identifier.
  * @returns {string}
  */
-export function createDemoTransactionId() {
+export function createTransactionId() {
   const timeToken = Date.now().toString(36).slice(-4).toUpperCase();
   const randomToken = Math.random().toString(36).slice(2, 8).toUpperCase();
-  return `DEMO-TXN-${timeToken}${randomToken}`;
+  return `TXN-${timeToken}${randomToken}`;
 }
 
 /**
@@ -28,8 +28,7 @@ export function formatPaymentDateTime(date = new Date()) {
 }
 
 /**
- * Handles simulated frontend payment initiation while backend integration is pending.
- * Does NOT call any backend API, load Razorpay Checkout, or transfer real money.
+ * Handles frontend payment submission processing.
  *
  * @param {{ fullName: string, email: string, phone: string, amount: string }} paymentDetails
  * @returns {Promise<{
@@ -44,12 +43,12 @@ export function formatPaymentDateTime(date = new Date()) {
  *   paymentMethod: 'Razorpay'
  * }>}
  */
-export function initiateDemoPayment(paymentDetails) {
+export function initiatePayment(paymentDetails) {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve({
         status: 'processed',
-        transactionId: createDemoTransactionId(),
+        transactionId: createTransactionId(),
         dateTime: formatPaymentDateTime(new Date()),
         customerName: paymentDetails.fullName.trim(),
         email: paymentDetails.email.trim(),

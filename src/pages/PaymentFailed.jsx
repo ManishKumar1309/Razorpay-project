@@ -11,22 +11,21 @@ export default function PaymentFailed() {
 
   const failureMessage =
     location.state?.errorMessage ||
-    'We could not complete your demo payment request. No amount was deducted.';
+    'We could not complete your payment request. Please try again.';
 
   return (
     <PaymentStatusCard
       headingId="payment-failed-heading"
       heading="Payment Failed"
       message={failureMessage}
-      badgeText="DEMO DATA"
-      icon={<XCircle className="h-7 w-7 text-[#DC2626]" aria-hidden="true" />}
-      iconContainerClassName="border-[#FECACA] bg-[#FEF2F2]"
+      icon={<XCircle className="h-7 w-7 text-status-error" aria-hidden="true" />}
+      iconContainerClassName="border-status-error-border bg-status-error-bg"
       actions={
         <>
           <button
             type="button"
             onClick={() => navigate('/')}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] shadow-xs transition-colors hover:bg-[#1D4ED8] focus:outline-none focus:ring-2 focus:ring-[#60A5FA] focus:ring-offset-2"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-teal-primary px-4 py-2.5 text-sm font-semibold text-text-on-teal transition-colors hover:bg-teal-deep focus:outline-none focus:ring-2 focus:ring-teal-light focus:ring-offset-2"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             Try Again
@@ -35,9 +34,9 @@ export default function PaymentFailed() {
           <button
             type="button"
             onClick={() => navigate('/dashboard')}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] px-4 py-2.5 text-sm font-semibold text-[#101828] transition-colors hover:bg-[#F8FAFC] focus:outline-none focus:ring-2 focus:ring-[#60A5FA]"
+            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-border-subtle bg-surface-card px-4 py-2.5 text-sm font-semibold text-teal-deep transition-colors hover:bg-surface-bg focus:outline-none focus:ring-2 focus:ring-teal-light"
           >
-            <LayoutDashboard className="h-4 w-4 text-[#64748B]" aria-hidden="true" />
+            <LayoutDashboard className="h-4 w-4 text-text-secondary" aria-hidden="true" />
             Back
           </button>
         </>

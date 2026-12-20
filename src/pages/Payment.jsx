@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import PaymentForm from '../components/payment/PaymentForm';
 import {
-  createDemoTransactionId,
+  createTransactionId,
   formatPaymentDateTime,
-  initiateDemoPayment,
+  initiatePayment,
 } from '../services/paymentService';
 import { saveTransaction } from '../services/transactionService';
 import { validateField, validatePaymentForm } from '../utils/validation';
@@ -100,7 +100,7 @@ export default function Payment() {
     setIsProcessing(true);
 
     try {
-      const result = await initiateDemoPayment(values);
+      const result = await initiatePayment(values);
       saveTransaction({
         ...result,
         status: 'Success',
@@ -110,7 +110,7 @@ export default function Payment() {
       }
     } catch {
       const failedRecord = {
-        transactionId: createDemoTransactionId(),
+        transactionId: createTransactionId(),
         dateTime: formatPaymentDateTime(new Date()),
         customerName: values.fullName.trim(),
         email: values.email.trim(),
@@ -132,7 +132,7 @@ export default function Payment() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F8FAFC] px-4 py-8 text-[#101828] sm:px-6 sm:py-12">
+    <main className="flex min-h-screen items-center justify-center bg-surface-bg px-4 py-8 text-text-primary sm:px-6 sm:py-12">
       <div className="w-full max-w-[480px]">
         <PaymentForm
           values={values}

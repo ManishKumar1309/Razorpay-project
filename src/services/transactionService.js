@@ -1,4 +1,4 @@
-const TRANSACTIONS_STORAGE_KEY = 'razorpay_demo_transactions';
+const TRANSACTIONS_STORAGE_KEY = 'razorpay_transactions';
 
 /**
  * Normalizes a transaction object for consistent storage and rendering.
@@ -27,7 +27,7 @@ function normalizeTransaction(transaction) {
 }
 
 /**
- * Reads all stored demo transactions from localStorage (newest first).
+ * Reads all stored transactions from localStorage (newest first).
  * @returns {Array<{
  *   transactionId: string,
  *   customerName: string,
@@ -58,7 +58,7 @@ export function getTransactions() {
 }
 
 /**
- * Saves a demo transaction to localStorage, avoiding duplicate transactionIds.
+ * Saves a transaction to localStorage, avoiding duplicate transactionIds.
  * @param {object} transaction
  * @returns {Array} Updated list of transactions.
  */
